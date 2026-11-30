@@ -20,7 +20,7 @@ mapfile -t remove < <(jq -r '.remove[]' "$PKGS")
 dnf5 -y remove "${remove[@]}"
 
 mkdir -p /var/opt
-mapfile -t install < <(jq -r '.install[]' "$PKGS")
+mapfile -t install < <(jq -r '.install[], .rpm_urls[]' "$PKGS")
 dnf5 -y install --exclude="$(jq -r '.exclude | join(",")' "$PKGS")" "${install[@]}"
 
 KVER=$(rpm -q kernel --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' | tail -1)

@@ -1,5 +1,5 @@
 {
-  "_hilfe": "Pakete fürs Image. repos = Dateien in build_files/repos/ (nur während des Builds aktiv), coprs = Copr-Projekte (nur während des Builds aktiv), install = Paketnamen, services = systemctl enable, opt = Ordner, die RPMs nach /opt schreiben und nach /usr/lib/opt verschoben werden müssen, required = Dateien, ohne die der Build abbricht. exclude = Pakete, die nie mitinstalliert werden (auch nicht als Abhängigkeit), remove = Pakete aus der Basis, die raus sollen. kmods = Kernelmodule aus build_files/kmods/<name>, werden gegen den Image-Kernel gebaut; scheitert der Build, entsteht kein neues Image. user_services = systemctl --global enable (Benutzer-Units aus system_files/usr/lib/systemd/user).",
+  "_hilfe": "Pakete fürs Image. repos = Dateien in build_files/repos/ (nur während des Builds aktiv), coprs = Copr-Projekte (nur während des Builds aktiv), install = Paketnamen, services = systemctl enable, opt = Ordner, die RPMs nach /opt schreiben und nach /usr/lib/opt verschoben werden müssen, required = Dateien, ohne die der Build abbricht. exclude = Pakete, die nie mitinstalliert werden (auch nicht als Abhängigkeit), remove = Pakete aus der Basis, die raus sollen. rpm_urls = RPMs von festen URLs (kein Repo), werden mit install zusammen installiert; Version steht in der URL und wird von Hand angehoben. kmods = Kernelmodule aus build_files/kmods/<name>, werden gegen den Image-Kernel gebaut; scheitert der Build, entsteht kein neues Image. user_services = systemctl --global enable (Benutzer-Units aus system_files/usr/lib/systemd/user).",
   "repos": [
     "terra",
     "google-chrome",
@@ -65,10 +65,12 @@
     "/usr/bin/zsh",
     "/usr/bin/code",
     "/usr/bin/ghostty",
-    "/usr/lib/opt/google/chrome/google-chrome"
+    "/usr/lib/opt/google/chrome/google-chrome",
+    "/usr/bin/naps2"
   ],
   "exclude": [
-    "winetricks"
+    "winetricks",
+    "ghostty-nautilus"
   ],
   "remove": [
     "firefox",
@@ -95,5 +97,8 @@
   ],
   "user_services": [
     "brew-upgrade.timer"
+  ],
+  "rpm_urls": [
+    "https://github.com/cyanfish/naps2/releases/download/v8.6.1/naps2-8.6.1-linux-x64.rpm"
   ]
 }
