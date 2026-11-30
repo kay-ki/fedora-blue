@@ -40,6 +40,7 @@
     "gnome-shell-extension-dash-to-dock",
     "gnome-shell-extension-caffeine",
     "gnome-shell-extension-user-theme",
+    "nautilus-python",
     "python3-pip",
     "borgbackup",
     "python3-llfuse",
