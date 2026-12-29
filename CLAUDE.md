@@ -5,6 +5,7 @@ kays eigenes bootc-Image: `ghcr.io/ublue-os/silverblue-main:45` plus eigene Pake
 ## Struktur
 - `build_files/packages.json`: einzige Stelle für Pakete (install/exclude/remove), RPMs von festen URLs (`rpm_urls`, z. B. NAPS2, Version in der URL von Hand anheben), Repos, Coprs, Dienste (system + user), /opt-Ordner, Kernelmodule und Pflichtdateien. Ein neues Paket = eine Zeile.
 - `build_files/kmods/88x2bu/`: kays bewährter rtl88x2bu-Stand (lokale Abweichungen von morrownr upstream) plus Kernel-7.3-Patch (`cookie` als Wert). Wird im Build gegen den Image-Kernel gebaut und per modules-load.d geladen; scheitert er, entsteht kein Image (Torwächter gegen Kernel-Sprünge).
+- `build_files/wayfire-plugins/pixdecor/`: Quellcode von pixdecor (soreau/pixdecor, Commit 7ed784a = letzter Stand für Wayfire 0.10; neuere brauchen 0.11). Wird per meson gegen das Wayfire des Images gebaut, Build-Deps (`plugin_build_deps`) danach wieder entfernt.
 - `build_files/repos/*.repo`: Drittanbieter-Repos, nur während des Builds aktiv.
 - `build_files/build.sh`: liest nur `packages.json`.
 - `system_files/`: wird 1:1 nach `/` kopiert (brew-PATH, Registry-Signaturconfig).
