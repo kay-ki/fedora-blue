@@ -36,6 +36,14 @@ done
 depmod -a "${KVER}"
 modinfo -k "${KVER}" $(jq -r '.kmods[]' "$PKGS") > /dev/null
 
+mapfile -t plugin_deps < <(jq -r '.plugin_build_deps[]' "$PKGS" | while read -r p; do rpm -q "$p" >/dev/null || echo "$p"; done)
+dnf5 -y install "${plugin_deps[@]}"
+for plugin in $(jq -r '.wayfire_plugins[]' "$PKGS"); do
+    meson setup "/tmp/${plugin}-build" "/ctx/wayfire-plugins/${plugin}" --prefix=/usr --libdir=lib64 --buildtype=release
+    ninja -C "/tmp/${plugin}-build" install
+done
+dnf5 -y remove "${plugin_deps[@]}"
+
 # RPMs writing to /opt land in /var/opt, which bootc does not ship; move them into /usr and link back
 mkdir -p /usr/lib/opt
 : > /usr/lib/tmpfiles.d/fedora-blue-opt.conf

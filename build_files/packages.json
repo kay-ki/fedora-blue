@@ -1,5 +1,5 @@
 {
-  "_hilfe": "Pakete fürs Image. repos = Dateien in build_files/repos/ (nur während des Builds aktiv), coprs = Copr-Projekte (nur während des Builds aktiv), install = Paketnamen, services = systemctl enable, opt = Ordner, die RPMs nach /opt schreiben und nach /usr/lib/opt verschoben werden müssen, required = Dateien, ohne die der Build abbricht. exclude = Pakete, die nie mitinstalliert werden (auch nicht als Abhängigkeit), remove = Pakete aus der Basis, die raus sollen. rpm_urls = RPMs von festen URLs (kein Repo), werden mit install zusammen installiert; Version steht in der URL und wird von Hand angehoben. kmods = Kernelmodule aus build_files/kmods/<name>, werden gegen den Image-Kernel gebaut; scheitert der Build, entsteht kein neues Image. user_services = systemctl --global enable (Benutzer-Units aus system_files/usr/lib/systemd/user).",
+  "_hilfe": "Pakete fürs Image. repos = Dateien in build_files/repos/ (nur während des Builds aktiv), coprs = Copr-Projekte (nur während des Builds aktiv), install = Paketnamen, services = systemctl enable, opt = Ordner, die RPMs nach /opt schreiben und nach /usr/lib/opt verschoben werden müssen, required = Dateien, ohne die der Build abbricht. exclude = Pakete, die nie mitinstalliert werden (auch nicht als Abhängigkeit), remove = Pakete aus der Basis, die raus sollen. rpm_urls = RPMs von festen URLs (kein Repo), werden mit install zusammen installiert; Version steht in der URL und wird von Hand angehoben. kmods = Kernelmodule aus build_files/kmods/<name>, werden gegen den Image-Kernel gebaut; scheitert der Build, entsteht kein neues Image. user_services = systemctl --global enable (Benutzer-Units aus system_files/usr/lib/systemd/user). wayfire_plugins = Ordner in build_files/wayfire-plugins/<name> (Quellcode, per meson gegen das Wayfire des Images gebaut); plugin_build_deps werden dafür installiert und danach wieder entfernt, sofern sie nicht schon im Image waren.",
   "repos": [
     "terra",
     "google-chrome",
@@ -78,7 +78,8 @@
     "/usr/bin/code",
     "/usr/bin/ghostty",
     "/usr/lib/opt/google/chrome/google-chrome",
-    "/usr/bin/naps2"
+    "/usr/bin/naps2",
+    "/usr/lib64/wayfire/libpixdecor.so"
   ],
   "exclude": [
     "winetricks",
@@ -107,6 +108,17 @@
   ],
   "kmods": [
     "88x2bu"
+  ],
+  "wayfire_plugins": [
+    "pixdecor"
+  ],
+  "plugin_build_deps": [
+    "wayfire-devel",
+    "meson",
+    "ninja-build",
+    "gcc-c++",
+    "glm-devel",
+    "gtk4-devel"
   ],
   "user_services": [
     "brew-upgrade.timer"
