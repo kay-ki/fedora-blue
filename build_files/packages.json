@@ -50,7 +50,18 @@
     "python3-rich",
     "python3-hidapi",
     "python3-pyusb",
-    "python3-pyserial"
+    "python3-pyserial",
+    "wayfire",
+    "waybar",
+    "fuzzel",
+    "mako",
+    "swaybg",
+    "swayidle",
+    "gtklock",
+    "grim",
+    "slurp",
+    "xdg-desktop-portal-wlr",
+    "wlr-randr"
   ],
   "services": [
     "lactd",
